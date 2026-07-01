@@ -1,0 +1,82 @@
+# Bank detection signatures.
+#
+# On upload, the app reads the statement's header/metadata and tries to identify:
+#   1. the bank        — by IFSC prefix (most reliable) or by name match
+#   2. the account type — Savings vs Credit Card, by keyword signatures
+#   3. the account ref  — last 4 digits of the account/card number
+# You always confirm or correct the result before importing.
+
+# IFSC code prefix (first 4 letters) -> bank name. Indian statements print the
+# account's own IFSC in the header, which makes this a strong signal.
+ifsc_prefixes:
+  UTIB: Axis Bank
+  IBKL: IDBI Bank
+  KARB: Karnataka Bank
+  HDFC: HDFC Bank
+  AUBL: AU Small Finance Bank
+  ICIC: ICICI Bank
+  SBIN: State Bank of India
+  KKBK: Kotak Mahindra Bank
+  YESB: Yes Bank
+  PUNB: Punjab National Bank
+  CNRB: Canara Bank
+  UBIN: Union Bank of India
+  BARB: Bank of Baroda
+  IDIB: Indian Bank
+  INDB: IndusInd Bank
+  FDRL: Federal Bank
+  RATN: RBL Bank
+  CITI: Citibank
+  SCBL: Standard Chartered
+  HSBC: HSBC
+
+# Name patterns searched in the statement's metadata region (case-insensitive
+# regex). Used when no IFSC is present (common on credit-card bills).
+name_patterns:
+  Axis Bank: ["axis bank"]
+  IDBI Bank: ["idbi bank"]
+  Karnataka Bank: ["karnataka bank"]
+  HDFC Bank: ["hdfc bank", "hdfc credit card"]
+  AU Small Finance Bank: ["au small finance", "au bank", "au credit card"]
+  ICICI Bank: ["icici bank"]
+  State Bank of India: ["state bank of india", "sbi card", "\\bsbi\\b"]
+  Kotak Mahindra Bank: ["kotak"]
+  Yes Bank: ["yes bank"]
+  IndusInd Bank: ["indusind"]
+  RBL Bank: ["rbl bank", "ratnakar"]
+  American Express: ["american express", "amex"]
+  Citibank: ["citibank", "citi card"]
+  Standard Chartered: ["standard chartered"]
+  HSBC: ["hsbc"]
+
+# Account-type signatures (case-insensitive). Scored across the whole first page;
+# the higher score wins. Ties / no signal fall back to "Savings" when an IFSC +
+# balance is present, else "Other".
+type_signatures:
+  Credit Card:
+    - credit card statement
+    - total amount due
+    - minimum amount due
+    - total dues
+    - available credit limit
+    - total credit limit
+    - credit limit
+    - payment due date
+    - statement period
+    - reward points
+    - rewards earned
+    - card number
+    - card no
+    - previous balance
+    - finance charges
+  Savings:
+    - statement of account
+    - savings account
+    - prestige salary account
+    - salary account
+    - current account
+    - opening balance
+    - closing balance
+    - ifsc code
+    - micr code
+    - available balance

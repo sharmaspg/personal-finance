@@ -1,0 +1,41 @@
+# Optional column-mapping presets for CSV/Excel statements.
+#
+# The importer auto-detects columns for most files, so you usually don't need
+# this. But if a bank uses unusual headers, add a preset here and pick it on the
+# upload page.
+#
+# Fields:
+#   date:        header of the transaction date column
+#   description: header of the description / narration column
+#   amount:      header of a single signed amount column        (use this OR debit/credit)
+#   debit:       header of the "money out" column               (use with credit)
+#   credit:      header of the "money in" column
+#   sign:        how to interpret the single amount column:
+#                  "debit_positive"  -> positive numbers are expenses (money out)   [default]
+#                  "credit_positive" -> positive numbers are income  (money in)
+#   date_format: optional strptime format, e.g. "%d/%m/%Y" (auto-detected if omitted)
+
+presets:
+  generic_amount:
+    date: Date
+    description: Description
+    amount: Amount
+    sign: credit_positive
+
+  generic_debit_credit:
+    date: Date
+    description: Description
+    debit: Debit
+    credit: Credit
+
+  hdfc_credit_card:
+    date: "Transaction Date"
+    description: "Transaction Description"
+    amount: "Amount (INR)"
+    sign: debit_positive
+
+  example_us_card:
+    date: "Transaction Date"
+    description: "Description"
+    debit: "Debit"
+    credit: "Credit"

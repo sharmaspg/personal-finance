@@ -1,0 +1,25 @@
+# Data & secrets
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Statements you upload (never commit financial documents)
+statements/
+uploads/
+*.pdf
+*.csv
+*.xls
+*.xlsx
+!sample_data/*.csv
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
