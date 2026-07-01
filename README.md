@@ -145,12 +145,18 @@ data/finance.db         # your transactions (git-ignored)
   so you never accidentally commit financial documents.
 - The amount convention is *negative = money out (expense)*, *positive = money in*.
 
-## Deploying later (cloud)
+## Deploying (Docker / cloud)
 
-The app is structured to move to the cloud when you're ready:
+The app ships as a single container that bundles the code plus a seed of your
+database and rules. Build and run:
 
-- Point `FINANCER_DB` at a persistent volume (or swap `financer/db.py` for
-  Postgres — it's the only storage module).
-- `FINANCER_CONFIG_DIR` / `FINANCER_DATA_DIR` override config & data locations.
-- Deploy to Streamlit Community Cloud, a container, or any host that runs
-  `streamlit run app.py`. **Add authentication before exposing financial data.**
+```bash
+docker build -t personal-financer:latest .
+docker run -d -p 8501:8501 -v financer_data:/app/data personal-financer:latest
+# or: docker compose up -d --build
+```
+
+Mount a persistent disk at **`/app/data`** so imports and rule edits survive
+redeploys, and protect access with your platform's auth or the built-in
+`APP_PASSWORD` gate. Full instructions — persistent disks per platform, access
+control, backups, and moving to Postgres — are in [`DEPLOY.md`](DEPLOY.md).

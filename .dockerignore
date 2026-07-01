@@ -1,0 +1,16 @@
+# Keep the build context small and never bake secrets or loose statements in.
+.venv/
+venv/
+**/__pycache__/
+*.pyc
+.git/
+.gitignore
+.pytest_cache/
+.streamlit/secrets.toml
+
+# Loose statement files in the repo root (financial documents) — excluded from
+# the image. The seeded DB (data/finance.db) and sample_data/ are still copied.
+/*.pdf
+/*.csv
+/*.xls
+/*.xlsx

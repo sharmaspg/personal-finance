@@ -28,7 +28,22 @@
       "Bash(.venv/Scripts/python.exe -c \"import streamlit as st, plotly; print\\('streamlit', st.__version__\\); print\\('plotly', plotly.__version__\\)\")",
       "Bash(find . -iname \"*idbi*june*\" -o -iname \"*dbi-june*\")",
       "Bash(find /c/Users/user/Downloads -iname \"*idbi*\" -o -iname \"*dbi*june*\")",
-      "Bash(cp /c/Users/user/Downloads/idbi-june-2026-acc.pdf ./idbi-june-2026-acc.pdf)"
+      "Bash(cp /c/Users/user/Downloads/idbi-june-2026-acc.pdf ./idbi-june-2026-acc.pdf)",
+      "Bash(.venv/Scripts/python.exe --version)",
+      "Bash(ls -la data/)",
+      "Bash(ls -la Dockerfile .dockerignore .gitignore docker-compose.yml)",
+      "Bash(ls -la .streamlit/)",
+      "Bash(docker --version)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(docker build *)",
+      "PowerShell($dd = \"C:\\\\Program Files\\\\Docker\\\\Docker\\\\Docker Desktop.exe\"; if \\(Test-Path $dd\\) { Start-Process $dd; \"launched Docker Desktop\" } else { \"Docker Desktop not found at $dd\" })",
+      "Bash(docker rm *)",
+      "Bash(docker run *)",
+      "Bash(curl -s http://localhost:8599/_stcore/health)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8599/)",
+      "Bash(docker inspect *)",
+      "Bash(docker exec *)",
+      "Bash(docker volume *)"
     ]
   }
 }

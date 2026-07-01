@@ -1,0 +1,21 @@
+# Convenience for building + running locally or on a single self-hosted box.
+#   docker compose up -d --build
+# State (DB + rules) is kept in the named volume `financer_data`, so it survives
+# `docker compose down` and image rebuilds.
+services:
+  personal-financer:
+    build: .
+    image: personal-financer:latest
+    container_name: personal-financer
+    ports:
+      - "8501:8501"
+    environment:
+      - PORT=8501
+      # Uncomment to require a password before the dashboard loads:
+      # - APP_PASSWORD=change-me
+    volumes:
+      - financer_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  financer_data:

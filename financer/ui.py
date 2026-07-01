@@ -1,6 +1,8 @@
 """Shared Streamlit helpers: data loading, currency formatting, and the sidebar."""
 from __future__ import annotations
 
+import os
+
 import pandas as pd
 import streamlit as st
 
@@ -49,8 +51,30 @@ def money_exact(value: float) -> str:
     return f"{sym}{value:,.2f}"
 
 
+def require_password() -> None:
+    """Optional shared-password gate. Active only when APP_PASSWORD is set.
+
+    A lightweight second layer for a private, single-user deployment — not a
+    substitute for platform-level access control. Every page calls this via
+    `sidebar()`, so an unauthenticated visitor sees only the prompt.
+    """
+    expected = os.environ.get("APP_PASSWORD")
+    if not expected or st.session_state.get("_authenticated"):
+        return
+    st.markdown("## 🔒 personal-financer")
+    st.caption("Enter the password to continue.")
+    entered = st.text_input("Password", type="password", key="_pw_input")
+    if entered == expected:
+        st.session_state["_authenticated"] = True
+        st.rerun()
+    elif entered:
+        st.error("Incorrect password.")
+    st.stop()
+
+
 def sidebar() -> None:
     """Render the shared sidebar (currency picker + dataset info)."""
+    require_password()
     with st.sidebar:
         st.markdown("### ⚙️ Settings")
         choice = st.selectbox("Currency", list(CURRENCIES.keys()), index=0, key="currency_choice")
